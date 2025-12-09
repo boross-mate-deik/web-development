@@ -1,0 +1,28 @@
+{% extends "notes/base.html" %}
+{% block title %}Create Note{% endblock %}
+{% block content %}
+<h2>Create Note</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <p>Title:</p>
+    <input type="text" name="title">
+
+    <p>Content:</p>
+    <textarea name="content" rows="6"></textarea>
+
+    <p>Tags:</p>
+    {% for tag in tags %}
+    <label>
+        <input type="checkbox" name="tags" value="{{ tag.id }}">
+        {{ tag.name }}
+    </label><br>
+    {% empty %}
+    <p>No tags yet.</p>
+    {% endfor %}
+
+    <button type="submit">Create Note</button>
+</form>
+
+<a href="{% url 'notes:home' %}">Cancel</a>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "notes/base.html" %}
+{% block title %}Recycle Bin{% endblock %}
+{% block topbar_title %}Recycle Bin{% endblock %}
+{% block content %}
+<h2>Recycle Bin</h2>
+{% for note in notes %}
+<div class="note-card">
+    <h3>{{ note.title|default:"(No Title)" }}</h3>
+    <p>{{ note.content|truncatewords:20 }}</p>
+
+    <a href="{% url 'notes:recycle_note' note.id %}">
+        {% if note.recycled %}Restore{% else %}Recycle{% endif %}
+    </a>
+
+    <a href="{% url 'notes:delete_note' note.id %}">Delete Permanently</a>
+</div>
+{% empty %}
+<p>No items in the recycle bin.</p>
+{% endfor %}
+<a href="{% url 'notes:home' %}">Back</a>
+{% endblock %}

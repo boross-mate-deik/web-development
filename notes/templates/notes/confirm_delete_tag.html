@@ -1,0 +1,11 @@
+{% extends "notes/base.html" %}
+{% block title %}Delete Tag{% endblock %}
+{% block content %}
+<h2>Delete Tag</h2>
+<p>Are you sure you want to delete the tag "{{ tag.name }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+</form>
+<a href="{% url 'notes:tag_view' tag.id %}">Cancel</a>
+{% endblock %}

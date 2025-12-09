@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}NoteFriend{% endblock %}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        body { margin:0; font-family: Arial, sans-serif; }
+        .topbar {
+            position: sticky; top:0; background:#f0f0f0; padding:10px;
+            display:flex; justify-content: space-between; align-items:center; z-index:10;
+            border-bottom:1px solid #ddd;
+        }
+        .content { display:flex; }
+        .sidebar {
+            width:220px; border-right:1px solid #eee; padding:10px; height: calc(100vh - 50px); overflow:auto;
+        }
+        .main { flex:1; padding:16px; }
+        .note-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
+        .note-card { border:1px solid #ddd; padding:10px; border-radius:6px; background:white; }
+        .floating-add { position: fixed; right:20px; bottom:20px; padding:12px 16px; border-radius:50%; border:none; font-size:24px; }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <div style="width:120px">
+        {% if user.is_authenticated %}
+        <a href="{% url 'notes:home' %}">Home</a>
+        {% else %}
+        <a href="{% url 'notes:landing' %}">Landing page</a>
+        {% endif %}
+    </div>
+    <div style="text-align:center; flex:1;">
+        {% block topbar_title %}Welcome to NoteFriend{% endblock %}
+    </div>
+    <div style="width:220px; text-align:right;">
+        {% if user.is_authenticated %}
+        <a href="{% url 'notes:profile' %}">Profile</a> |
+        <a href="{% url 'notes:logout' %}">Logout</a>
+        {% else %}
+        <a href="{% url 'notes:login' %}">Login</a> |
+        <a href="{% url 'notes:signup' %}">Sign Up</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="content">
+    {% if user.is_authenticated %}
+    <div class="sidebar">
+        <div><a href="{% url 'notes:home' %}">All Notes</a></div>
+        <div><a href="{% url 'notes:create_tag' %}">Add a new tag</a></div>
+        <hr>
+        {% for tag in sidebar_tags %}
+        <a href="{% url 'notes:tag_view' tag.id %}">{{ tag.name }}</a><br>
+        {% empty %}
+        <p>No tags yet.</p>
+        {% endfor %}
+        <div style="position:absolute; bottom:20px;">
+            <a href="{% url 'notes:recycle_bin' %}">Recycle Bin</a>
+        </div>
+    </div>
+    {% endif %}
+    <div class="main">
+        {% for message in messages %}
+        <div style="color:red;">{{ message }}</div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

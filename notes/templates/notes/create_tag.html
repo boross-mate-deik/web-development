@@ -1,0 +1,12 @@
+{% extends "notes/base.html" %}
+{% block title %}Create Tag{% endblock %}
+{% block content %}
+<h2>Create a New Tag</h2>
+<form method="post">
+    {% csrf_token %}
+    <p>Tag Name:</p>
+    <input type="text" name="name">
+    <button type="submit">Create Tag</button>
+</form>
+<a href="{% url 'notes:home' %}">Cancel</a>
+{% endblock %}

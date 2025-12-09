@@ -1,0 +1,11 @@
+{% extends "notes/base.html" %}
+{% block title %}Recycle Note{% endblock %}
+{% block content %}
+<h2>{% if note.recycled %}Restore Note{% else %}Send Note to Recycle Bin?{% endif %}</h2>
+<p>{{ note.title|default:"(No Title)" }}</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">{% if note.recycled %}Restore{% else %}Recycle{% endif %}</button>
+</form>
+<a href="{% url 'notes:home' %}">Cancel</a>
+{% endblock %}

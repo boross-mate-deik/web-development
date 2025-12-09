@@ -1,0 +1,33 @@
+{% extends "notes/base.html" %}
+{% block title %}Edit Note{% endblock %}
+{% block content %}
+<h2>Edit Note</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <p>Title:</p>
+    <input type="text" name="title" value="{{ note.title }}">
+
+    <p>Content:</p>
+    <textarea name="content" rows="6">{{ note.content }}</textarea>
+
+    <p>Tags:</p>
+    {% for tag in tags %}
+    <label>
+        <input type="checkbox" name="tags" value="{{ tag.id }}"
+               {% if tag in note.tags.all %}checked{% endif %}>
+        {{ tag.name }}
+    </label><br>
+    {% empty %}
+    <p>No tags yet.</p>
+    {% endfor %}
+
+    <button type="submit">Save Note</button>
+</form>
+
+<a href="{% url 'notes:recycle_note' note.id %}">
+    {% if note.recycled %}Restore{% else %}Send to Recycle Bin{% endif %}
+</a>
+
+<a href="{% url 'notes:home' %}">Cancel</a>
+{% endblock %}

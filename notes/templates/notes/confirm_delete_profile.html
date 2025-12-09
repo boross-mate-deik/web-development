@@ -1,0 +1,20 @@
+{% extends "notes/base.html" %}
+{% block title %}Delete Account{% endblock %}
+
+{% block topbar_title %}Delete Account{% endblock %}
+
+{% block content %}
+<h2>Delete Account</h2>
+<p style="color:#e74c3c;">
+    Are you sure you want to delete your account? This will permanently remove all your notes and tags.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button style="background:#e74c3c; color:white; border:none; padding:8px 12px; border-radius:4px;">
+        Yes, Delete My Account
+    </button>
+</form>
+
+<a href="{% url 'notes:profile' %}" style="margin-left:12px;">Cancel</a>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "notes/base.html" %}
+{% block title %}Tag: {{ tag.name }}{% endblock %}
+
+{% block content %}
+<h2>Tag: {{ tag.name }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="rename" value="1">
+    <p>Rename tag:</p>
+    <input type="text" name="name" value="{{ tag.name }}">
+    <button type="submit">Save</button>
+</form>
+
+<h3>Notes with this tag</h3>
+{% for note in notes %}
+<div class="note-card">
+    <h4>{{ note.title|default:"(No Title)" }}</h4>
+    <p>{{ note.content|truncatewords:20 }}</p>
+    <a href="{% url 'notes:note_view' note.id %}">Open</a>
+</div>
+{% empty %}
+<p>No notes with this tag.</p>
+{% endfor %}
+
+<form method="get" action="{% url 'notes:delete_tag' tag.id %}">
+    <button type="submit">Delete Tag</button>
+</form>
+
+
+<a href="{% url 'notes:home' %}">Back</a>
+{% endblock %}

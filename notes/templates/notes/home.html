@@ -1,0 +1,32 @@
+{% extends "notes/base.html" %}
+{% block title %}Your Notes{% endblock %}
+{% block topbar_title %}Your Notes{% endblock %}
+
+{% block content %}
+<h2>Your Notes</h2>
+
+<div class="note-grid">
+    {% for note in notes %}
+    <div class="note-card">
+        <h3>
+            <a href="{% url 'notes:note_view' note.id %}">
+                {{ note.title|default:"(No Title)" }}
+            </a>
+        </h3>
+        <p>{{ note.content|truncatewords:20 }}</p>
+
+        <p>
+            {% for tag in note.tags.all %}
+            <span style="font-size:12px; background:#eee; padding:2px 6px; border-radius:4px;">{{ tag.name }}</span>
+            {% empty %}
+            <span style="font-size:12px; color:#888;">No tags</span>
+            {% endfor %}
+        </p>
+    </div>
+    {% empty %}
+    <p>No notes yet.</p>
+    {% endfor %}
+</div>
+
+<a class="floating-add" href="{% url 'notes:create_note' %}">Add a new note</a>
+{% endblock %}

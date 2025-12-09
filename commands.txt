@@ -1,0 +1,5 @@
+python manage.py runserver
+python manage.py makemigrations
+python manage.py createsuperuser
+
+to reinit the db: just delete 00xx_xxx.py from migrations and db.sqlite3

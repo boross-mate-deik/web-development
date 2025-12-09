@@ -1,0 +1,27 @@
+{% extends "notes/base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h2>Your Profile</h2>
+<form method="post">
+    {% csrf_token %}
+    <p>First Name:</p>
+    <input type="text" name="first_name" value="{{ request.user.first_name }}">
+    <p>Last Name:</p>
+    <input type="text" name="last_name" value="{{ request.user.last_name }}">
+    <p>Username:</p>
+    <input type="text" name="username" value="{{ request.user.username }}">
+    <button type="submit">Save Profile</button>
+</form>
+<br>
+<a href="{% url 'notes:change_password' %}">Change my password</a>
+<hr>
+
+<h3>Danger Zone</h3>
+<p>Deleting your account will permanently remove all your notes and tags.</p>
+<a href="{% url 'notes:delete_profile' %}">
+    <button style="background:#e74c3c; color:white; border:none; padding:8px 12px; border-radius:4px;">
+        Delete My Account
+    </button>
+</a>
+
+{% endblock %}
