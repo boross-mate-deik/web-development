@@ -1,5 +1,6 @@
 {% extends "notes/base.html" %}
 {% block title %}Recycle Note{% endblock %}
+{% block topbar_title %}Recycle Note{% endblock %}
 {% block content %}
 <h2>{% if note.recycled %}Restore Note{% else %}Send Note to Recycle Bin?{% endif %}</h2>
 <p>{{ note.title|default:"(No Title)" }}</p>

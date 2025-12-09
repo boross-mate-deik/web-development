@@ -5,27 +5,149 @@
     <title>{% block title %}NoteFriend{% endblock %}</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <style>
-        body { margin:0; font-family: Arial, sans-serif; }
+        body {
+            margin:0;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: #ffA000;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #aaa;
+            margin: 12px 0;
+        }
+
+        h1, h2 {
+            color: #ffA000;
+        }
+
+        a:hover {
+            color: #ff0000;
+        }
+
+        button {
+            background-color: #f57c00;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background-color: #e64a19;
+        }
+
+        input[type="text"], input[type="password"], input[type="email"], textarea {
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus, textarea:focus {
+            border-color: #f57c00;
+            box-shadow: 0 0 3px #f57c00;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        input[type="checkbox"] {
+            accent-color: orange;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"]:hover {
+            accent-color: orangered;
+        }
+
         .topbar {
-            position: sticky; top:0; background:#f0f0f0; padding:10px;
+            position: sticky; top:0; background:#fff5eb; padding:10px;
             display:flex; justify-content: space-between; align-items:center; z-index:10;
             border-bottom:1px solid #ddd;
         }
-        .content { display:flex; }
-        .sidebar {
-            width:220px; border-right:1px solid #eee; padding:10px; height: calc(100vh - 50px); overflow:auto;
+
+        .content {
+            display:flex;
         }
-        .main { flex:1; padding:16px; }
-        .note-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
-        .note-card { border:1px solid #ddd; padding:10px; border-radius:6px; background:white; }
-        .floating-add { position: fixed; right:20px; bottom:20px; padding:12px 16px; border-radius:50%; border:none; font-size:24px; }
+
+        .sidebar {
+            background: #fffcfa;
+            display: flex;
+            flex-direction: column;
+            width: 220px;
+            border-right: 1px solid #eee;
+            padding: 10px;
+            height: calc(100vh - 80px);
+        }
+
+        .tag-list {
+            flex: 1 1 auto;
+            overflow-y: auto;
+        }
+
+        .sidebar-footer {
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .main {
+            flex:1;
+            padding:16px;
+        }
+
+        .note-grid {
+            display:grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap:12px;
+        }
+
+        .note-card {
+            border:1px solid #ddd;
+            padding:10px;
+            border-radius:6px;
+            background:white;
+        }
+
+        .floating-add {
+            position: fixed;
+            right:20px;
+            bottom:20px;
+            padding:12px 16px;
+            border-radius:50%;
+            border:none;
+            font-size:100px;
+        }
+
+        .errorlist {
+            color: red;
+            list-style: none;
+            padding: 0;
+            margin: 4px 0;
+        }
     </style>
 </head>
 <body>
 <div class="topbar">
     <div style="width:120px">
         {% if user.is_authenticated %}
-        <a href="{% url 'notes:home' %}">Home</a>
+        <a href="{% url 'notes:home' %}">Home</a> | <a href="{% url 'notes:profile' %}">Profile</a>
         {% else %}
         <a href="{% url 'notes:landing' %}">Landing page</a>
         {% endif %}
@@ -35,8 +157,12 @@
     </div>
     <div style="width:220px; text-align:right;">
         {% if user.is_authenticated %}
-        <a href="{% url 'notes:profile' %}">Profile</a> |
-        <a href="{% url 'notes:logout' %}">Logout</a>
+        <form method="post" action="{% url 'notes:logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">
+                Logout
+            </button>
+        </form>
         {% else %}
         <a href="{% url 'notes:login' %}">Login</a> |
         <a href="{% url 'notes:signup' %}">Sign Up</a>
@@ -50,14 +176,15 @@
         <div><a href="{% url 'notes:home' %}">All Notes</a></div>
         <div><a href="{% url 'notes:create_tag' %}">Add a new tag</a></div>
         <hr>
-        {% for tag in sidebar_tags %}
-        <a href="{% url 'notes:tag_view' tag.id %}">{{ tag.name }}</a><br>
-        {% empty %}
-        <p>No tags yet.</p>
-        {% endfor %}
-        <div style="position:absolute; bottom:20px;">
-            <a href="{% url 'notes:recycle_bin' %}">Recycle Bin</a>
+        <div class="tag-list">
+            {% for tag in sidebar_tags %}
+            <a href="{% url 'notes:tag_view' tag.id %}">{{ tag.name }}</a><br>
+            {% empty %}
+            <p>No tags yet.</p>
+            {% endfor %}
         </div>
+        <hr>
+        <div class="sidebar-footer"><a href="{% url 'notes:recycle_bin' %}">Recycle Bin</a></div>
     </div>
     {% endif %}
     <div class="main">
@@ -67,7 +194,5 @@
         {% block content %}{% endblock %}
     </div>
 </div>
-
-{% block extra_js %}{% endblock %}
 </body>
 </html>

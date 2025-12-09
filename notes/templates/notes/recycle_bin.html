@@ -8,11 +8,15 @@
     <h3>{{ note.title|default:"(No Title)" }}</h3>
     <p>{{ note.content|truncatewords:20 }}</p>
 
-    <a href="{% url 'notes:recycle_note' note.id %}">
-        {% if note.recycled %}Restore{% else %}Recycle{% endif %}
-    </a>
+    <form action="{% url 'notes:recycle_note' note.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit">{% if note.recycled %}Restore{% else %}Recycle{% endif %}</button>
+    </form>
+    <form action="{% url 'notes:delete_note' note.id %}" method="get">
+        {% csrf_token %}
+        <button type="submit">Delete Permanently</button>
+    </form>
 
-    <a href="{% url 'notes:delete_note' note.id %}">Delete Permanently</a>
 </div>
 {% empty %}
 <p>No items in the recycle bin.</p>

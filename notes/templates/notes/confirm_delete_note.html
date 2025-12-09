@@ -1,5 +1,6 @@
 {% extends "notes/base.html" %}
 {% block title %}Delete Note{% endblock %}
+{% block topbar_title %}Delete Note{% endblock %}
 {% block content %}
 <h2>Delete Note Permanently</h2>
 <p>Are you sure you want to delete the note "{{ note.title|default:"(No Title)" }}" permanently?</p>

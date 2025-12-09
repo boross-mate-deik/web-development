@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash, get_user_model
 from django.contrib import messages
+from django.views.decorators.http import require_POST
 from .models import Note, Tag
 from django import forms
 
@@ -92,6 +93,7 @@ def login_view(request):
     return render_with_sidebar(request, 'notes/login.html', {'form': form})
 
 
+@require_POST
 def logout_view(request):
     logout(request)
     return redirect('notes:landing')
@@ -99,11 +101,7 @@ def logout_view(request):
 
 @login_required
 def home_view(request):
-    tag_id = request.GET.get('tag')
-    if tag_id:
-        notes_qs = Note.objects.filter(user=request.user, tags__id=tag_id, recycled=False).distinct()
-    else:
-        notes_qs = Note.objects.filter(user=request.user, recycled=False)
+    notes_qs = Note.objects.filter(user=request.user, recycled=False)
     tags = Tag.objects.filter(user=request.user)
     return render_with_sidebar(request, 'notes/home.html', {'notes': notes_qs, 'tags': tags})
 

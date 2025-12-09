@@ -1,5 +1,6 @@
 {% extends "notes/base.html" %}
 {% block title %}Edit Note{% endblock %}
+{% block topbar_title %}Edit Note{% endblock %}
 {% block content %}
 <h2>Edit Note</h2>
 
@@ -25,9 +26,10 @@
     <button type="submit">Save Note</button>
 </form>
 
-<a href="{% url 'notes:recycle_note' note.id %}">
-    {% if note.recycled %}Restore{% else %}Send to Recycle Bin{% endif %}
-</a>
+<form action="{% url 'notes:recycle_note' note.id %}" method="post">
+    {% csrf_token %}
+    <button type="submit">{% if note.recycled %}Restore{% else %}Send to Recycle Bin{% endif %}</button>
+</form>
 
 <a href="{% url 'notes:home' %}">Cancel</a>
 {% endblock %}
